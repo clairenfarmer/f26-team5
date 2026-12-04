@@ -11,7 +11,7 @@
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
             <div class="navbar-nav">
                 <#if userRole?? && userRole=="individual">
-                <a class="nav-link" href="/individuals/browse-groups">Browse Groups</a>
+                <a class="nav-link" href="/individuals/browse">Browse Groups</a>
                 <a class="nav-link" href="/individuals/calendar">View Calendar</a>
                 <a class="nav-link" href="/individuals/dashboard">Dashboard</a>
                 <#elseif userRole?? && userRole=="group">

@@ -14,8 +14,8 @@
     </section>
 
     <div class="container text-center">
-        <button type="button" class="btn btn-dark btn-lg" onclick="window.location.href='/individual-register'">I want to find a group!</button>
-        <button type="button" class="btn btn-dark btn-lg" onclick="window.location.href='/group-register'">I want to register my group!</button>
+        <button type="button" class="btn btn-dark btn-lg" onclick="window.location.href='/register/individual'">I want to find a group!</button>
+        <button type="button" class="btn btn-dark btn-lg" onclick="window.location.href='/register/group'">I want to register my group!</button>
     </div>
 
     <h3 class="text-center mt-5 display-5">Featured Groups</h3>
