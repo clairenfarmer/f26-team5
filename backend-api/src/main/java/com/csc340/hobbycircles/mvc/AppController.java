@@ -1,11 +1,14 @@
 package com.csc340.hobbycircles.mvc;
 
+import java.io.IOException;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.csc340.hobbycircles.dto.HobbyGroupRegistrationRequest;
 import com.csc340.hobbycircles.dto.HobbyGroupResponse;
@@ -98,6 +101,7 @@ public class AppController {
             @Valid @ModelAttribute("form") HobbyGroupRegistrationRequest form,
             BindingResult bindingResult,
             Model model,
+            @RequestParam(name = "profilePicture", required = false) MultipartFile profilePicture,
             HttpSession session) {
         if (bindingResult.hasErrors()) {
             model.addAttribute("interests", Interest.values());
@@ -111,6 +115,14 @@ public class AppController {
             model.addAttribute("interests", Interest.values());
             model.addAttribute("error", e.getMessage());
             return "public/group-register";
+        }
+         if (profilePicture != null && !profilePicture.isEmpty()) {
+            try {
+                hobbyGroupService.updateProfilePicture(
+                        hobbyGroup.id(), profilePicture.getBytes(), profilePicture.getContentType());
+            } catch (IOException exception) {
+                throw new BadRequestException("The profile picture could not be read.");
+            }
         }
         setSession(session, hobbyGroup.id(), "group", hobbyGroup.name());
         return "redirect:/hobbygroups/dashboard";
