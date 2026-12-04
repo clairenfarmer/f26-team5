@@ -41,17 +41,16 @@
     <!-- Groups Grid -->
     <section class="section">
       <div class="container">
-        <div class="grid grid-3">
-
+        <div class="row row-cols-1 row-cols-md-3 g-4">
         <#list groups as group>
           <div class="group-card">
             <div class="group-image">
-              <img class="card-img-top" src="assetsUser/crochet.jpeg" height="220px" />
+              <img class="card-img-top" src="/group/${group.id}/picture" height="220px" />
             </div>
             <div class="group-info">
               <h3 class="group-name">${group.name}</h3>
               <p class="trainer-interest">${group.interest}</p>
-              <div class="group-bio">CHANGE LATER</div>
+              <div class="group-bio">${group.bio}</div>
               <!-- CHANGE REF FOR BUTTONS -->
               <button class="btn btn-outline"><a style="text-decoration: none; color: gray;"
                   href="groupPage.html">View Group</a>

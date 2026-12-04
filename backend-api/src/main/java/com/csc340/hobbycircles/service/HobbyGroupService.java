@@ -114,7 +114,7 @@ public class HobbyGroupService {
     public void writeProfilePicture(Long hobbyGroupId, OutputStream output) throws IOException {
         HobbyGroup hobbyGroup = findHobbyGroup(hobbyGroupId);
         if (hobbyGroup.getProfilePicture() == null) {
-            try (var input = new ClassPathResource("static/images/group-default.jpg").getInputStream()) {
+            try (var input = new ClassPathResource("static/images/group-default.jpeg").getInputStream()) {
                 input.transferTo(output);
             }
             return;
