@@ -5,9 +5,12 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.csc340.hobbycircles.dto.IndividualUpdateRequest;
+import com.csc340.hobbycircles.entity.Interest;
 import com.csc340.hobbycircles.service.CommentService;
+import com.csc340.hobbycircles.service.HobbyGroupService;
 import com.csc340.hobbycircles.service.IndividualService;
 import com.csc340.hobbycircles.service.RsvpService;
 
@@ -22,14 +25,17 @@ public class IndividualUiController {
     private final IndividualService individualService;
     private final RsvpService rsvpService;
     private final CommentService commentService;
+    private final HobbyGroupService hobbyGroupService;
 
     public IndividualUiController(
                 IndividualService individualService,
                 RsvpService rsvpService,
-                CommentService commentService){
+                CommentService commentService, 
+                HobbyGroupService hobbyGroupService){
             this.individualService = individualService;
             this.rsvpService = rsvpService;
             this.commentService = commentService;
+            this.hobbyGroupService = hobbyGroupService;
     }
 
     @GetMapping("/dashboard")
@@ -40,6 +46,14 @@ public class IndividualUiController {
         model.addAttribute("comments", commentService.listForIndividual(individualId));
         return "individuals/dashboard";
     }
+
+    @GetMapping("/browse")
+    public String browse( @RequestParam(required = false) Interest interest, Model model) {
+        model.addAttribute("groups", hobbyGroupService.browse(interest));
+        model.addAttribute("selectedInterest", interest == null ? "" : interest.name());
+        return "individuals/browse";
+    }
+
 
     @GetMapping("/edit")
     public String editDetails(HttpSession session, Model model) {
