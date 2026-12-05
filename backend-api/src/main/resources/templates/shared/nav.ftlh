@@ -16,8 +16,8 @@
                 <a class="nav-link" href="/individuals/dashboard">Dashboard</a>
                 <#elseif userRole?? && userRole=="group">
                 <a class="nav-link" href="/hobbygroups/event-form">Create an Event</a>
-                <a class="nav-link" href="/groups/calendar">View Calendar</a>
-                <a class="nav-link" href="/groups/group-profile">View Profile</a>
+                <a class="nav-link" href="/hobbygroups/calendar">View Calendar</a>
+                <a class="nav-link" href="/hobbygroups/dashboard">View Dashboard</a>
                 <#else>
                 <#-- Just placeholder for now   -->
                 <a class="nav-link" href="/features">Features</a>
