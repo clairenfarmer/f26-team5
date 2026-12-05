@@ -2,7 +2,16 @@ package com.csc340.hobbycircles.mvc;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
@@ -200,5 +209,65 @@ public class GroupUiController {
         // flash attributes survive exactly one redirect, so the pop-up shows only once
         redirectAttributes.addFlashAttribute("popup", "\"" + name + "\" has been cancelled and deleted.");
         return "redirect:/hobbygroups/dashboard";
+    }
+
+        // small view models for the calendar grid ]
+    public record CalendarEvent(Long id, String name, String timeLabel, String status) {
+    }
+
+    public record CalendarDay(int dayOfMonth, boolean inMonth, boolean today, List<CalendarEvent> events) {
+    }
+
+    private static final DateTimeFormatter TIME_LABEL = DateTimeFormatter.ofPattern("h:mm a", Locale.US);
+    private static final DateTimeFormatter MONTH_LABEL = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.US);
+
+    //shows the current month by default, or ?month=yyyy-MM
+    @GetMapping("/calendar")
+    public String calendar(@RequestParam(required = false) String month, HttpSession session, Model model) {
+        Long groupId = UiSession.requireId(session, "group");
+
+        YearMonth shown = YearMonth.now();
+        if (month != null && !month.isBlank()) {
+            try {
+                shown = YearMonth.parse(month.trim());
+            } catch (DateTimeParseException e) {
+                // bad value in the URL: fall back to the current month
+            }
+        }
+
+        // group this group's events by date, earliest first within each day
+        Map<LocalDate, List<CalendarEvent>> eventsByDate = new HashMap<>();
+        eventService.browse(groupId, null).stream()
+                .sorted(Comparator.comparing((EventResponse e) -> LocalDateTime.parse(e.time())))
+                .forEach(e -> {
+                    LocalDateTime start = LocalDateTime.parse(e.time());
+                    eventsByDate.computeIfAbsent(start.toLocalDate(), d -> new ArrayList<>())
+                            .add(new CalendarEvent(e.id(), e.name(), start.format(TIME_LABEL), e.status()));
+                });
+
+        // build the grid
+        LocalDate today = LocalDate.now();
+        LocalDate first = shown.atDay(1);
+        LocalDate cursor = first.minusDays(first.getDayOfWeek().getValue() % 7);
+        List<List<CalendarDay>> weeks = new ArrayList<>();
+        while (!cursor.isAfter(shown.atEndOfMonth())) {
+            List<CalendarDay> week = new ArrayList<>();
+            for (int i = 0; i < 7; i++) {
+                week.add(new CalendarDay(
+                        cursor.getDayOfMonth(),
+                        YearMonth.from(cursor).equals(shown),
+                        cursor.equals(today),
+                        eventsByDate.getOrDefault(cursor, List.of())));
+                cursor = cursor.plusDays(1);
+            }
+            weeks.add(week);
+        }
+
+        model.addAttribute("monthLabel", shown.format(MONTH_LABEL));
+        model.addAttribute("prevMonth", shown.minusMonths(1).toString()); 
+        model.addAttribute("nextMonth", shown.plusMonths(1).toString());
+        model.addAttribute("isCurrentMonth", shown.equals(YearMonth.now()));
+        model.addAttribute("weeks", weeks);
+        return "group/calendar";
     }
 }
