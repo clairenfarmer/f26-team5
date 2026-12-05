@@ -60,8 +60,19 @@
                         <p style="font-weight: 600;">${comment.individualName!""}</p>
                         <p style="color: #666; line-height: 1.5;">${comment.message!""}</p>
                         <#if comment.replyMessage?? && comment.replyMessage?has_content>
-                            <p style="font-weight: 600;">${comment.hobbyGroupName}</p>
+                            <p style="font-weight: 600; margin-top: 1rem;">${comment.hobbyGroupName} (you)</p>
                             <p style="color: #666; line-height: 1.5;">${comment.replyMessage}</p>
+                        <#else>
+                            <form action="/hobbygroups/comments/${comment.id?c}/reply" method="post" style="margin-top: 1rem;">
+                                <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+                                    <textarea name="replyMessage" rows="2"
+                                        placeholder="Write a reply..."
+                                        maxlength="2000"
+                                        required
+                                        style="flex: 1; padding: 0.5rem 0.75rem; border: 1px solid var(--medium-gray); border-radius: var(--border-radius); font-size: 0.9rem; font-family: inherit; resize: vertical;"></textarea>
+                                    <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Reply</button>
+                                </div>
+                            </form>
                         </#if>
                     </div>
                 </#list>

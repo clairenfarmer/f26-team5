@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.csc340.hobbycircles.dto.CommentReplyRequest;
 import com.csc340.hobbycircles.dto.EventRequest;
 import com.csc340.hobbycircles.dto.EventResponse;
 import com.csc340.hobbycircles.dto.EventUpdateRequest;
@@ -128,6 +129,17 @@ public class GroupUiController {
             return "Description must be 2000 characters or fewer.";
         }
         return null;
+    }
+
+    // reply to a comment from the dashboard
+    @PostMapping("/comments/{commentId}/reply")
+    public String replyToComment(
+            @PathVariable Long commentId,
+            @RequestParam String replyMessage,
+            HttpSession session) {
+        Long groupId = UiSession.requireId(session, "group");
+        commentService.reply(groupId, commentId, new CommentReplyRequest(replyMessage.trim()));
+        return "redirect:/hobbygroups/dashboard";
     }
 
     // group dashboard: welcome header, the group's events, and questions/comments
