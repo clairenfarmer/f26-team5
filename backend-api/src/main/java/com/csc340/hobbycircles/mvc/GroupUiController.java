@@ -16,7 +16,9 @@ import java.util.Map;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,13 +30,17 @@ import com.csc340.hobbycircles.dto.EventRequest;
 import com.csc340.hobbycircles.dto.EventResponse;
 import com.csc340.hobbycircles.dto.EventUpdateRequest;
 import com.csc340.hobbycircles.dto.HobbyGroupResponse;
+import com.csc340.hobbycircles.dto.HobbyGroupUpdateRequest;
+import com.csc340.hobbycircles.entity.Interest;
 import com.csc340.hobbycircles.service.BadRequestException;
 import com.csc340.hobbycircles.service.CommentService;
+import com.csc340.hobbycircles.service.ConflictException;
 import com.csc340.hobbycircles.service.EventService;
 import com.csc340.hobbycircles.service.HobbyGroupService;
 import com.csc340.hobbycircles.service.RsvpService;
 
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 
 @Controller
 @RequestMapping("/hobbygroups")
@@ -269,5 +275,47 @@ public class GroupUiController {
         model.addAttribute("isCurrentMonth", shown.equals(YearMonth.now()));
         model.addAttribute("weeks", weeks);
         return "group/calendar";
+    }
+
+    // edit account: show the form prefilled with the group's current details
+    @GetMapping("/edit")
+    public String showAccountForm(HttpSession session, Model model) {
+        Long groupId = UiSession.requireId(session, "group");
+        model.addAttribute("form", hobbyGroupService.getProfile(groupId));
+        model.addAttribute("interests", Interest.values());
+        return "group/edit";
+    }
+
+    // edit account: handle the submitted form
+    @PostMapping("/edit")
+    public String updateAccount(
+            @Valid @ModelAttribute("form") HobbyGroupUpdateRequest form,
+            BindingResult bindingResult,
+            HttpSession session,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+        Long groupId = UiSession.requireId(session, "group");
+
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("interests", Interest.values());
+            model.addAttribute("error", "Please fix the errors below and try again.");
+            return "group/edit";
+        }
+
+        HobbyGroupResponse updated;
+        try {
+            updated = hobbyGroupService.updateProfile(groupId, new HobbyGroupUpdateRequest(
+                    form.name().trim(), form.email().trim(), form.interest()));
+        } catch (ConflictException e) {
+            // e.g. the new email is already used by another group
+            model.addAttribute("interests", Interest.values());
+            model.addAttribute("error", e.getMessage());
+            return "group/edit";
+        }
+
+        // keep the session in sync so the new name shows up right away
+        session.setAttribute("userName", updated.name());
+        redirectAttributes.addFlashAttribute("popup", "Your account details have been updated.");
+        return "redirect:/hobbygroups/dashboard";
     }
 }
