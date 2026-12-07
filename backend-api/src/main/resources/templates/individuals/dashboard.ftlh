@@ -43,7 +43,7 @@
             </section>
 
             <!-- Upcoming events -->
-            <section class="section">
+            <section class="section pb-5">
                 <div class="container">
                     <h2>Upcoming Events</h2>
 
@@ -75,58 +75,7 @@
                 </div>
             </section>
 
-<!-- The rest of the code is for use cases not yet implemented -->
-            
-            <!-- Active Groups -->
-            <section class="section">
-                <div class="container">
-                    <h2>Active Groups</h2>
 
-                    <div class="row row-cols-1 row-cols-md-3 g-4">
-                        <div class="col">
-                            <div class="card">
-                                <img src="assetsUser/crochet.jpeg" class="card-img-top" alt="crochet supplies">
-                                <div class="card-body">
-                                    <h5 class="card-title">Crochet Club</h5>
-                                    <p class="card-text">Share projects, get advice for all skill levels!</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="card">
-                                <img src="assetsUser/games.jpg" class="card-img-top" alt="board game pieces">
-                                <div class="card-body">
-                                    <h5 class="card-title">Table Top Gaming</h5>
-                                    <p class="card-text">Bring your favorite board/card games to our bi-weekly
-                                        gatherings! Inquire for DND campaigns.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="card">
-                                <img src="assetsUser/crossStitch.webp" class="card-img-top"
-                                    alt="cross stitching supplies">
-                                <div class="card-body">
-                                    <h5 class="card-title">Cross Stitching Club</h5>
-                                    <p class="card-text">Share patterns and advice ranging from beginners to experts.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="card">
-                                <img src="assetsUser/books.jpg" class="card-img-top" alt="books">
-                                <div class="card-body">
-                                    <h5 class="card-title">Book Club</h5>
-                                    <p class="card-text">Read a new book each month and join us for a potluck style
-                                        discussion!</p>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </section>
 
     </body>
 
