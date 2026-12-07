@@ -104,45 +104,47 @@ Write each story as: **As a `<role>`, I want `<capability>`, so that `<benefit>`
   ```
 
 ### 2.2 Provider (Group) Stories
-- **US-7 — Create group profile**  
-  _Story:_ As a group, I want to create events so that individuals can find my group and RSVP to my events .
+- **US-7 — Create and modify group profile**  
+  _Story:_ As a group, I want to create a profile so that individuals can find my group and RSVP to my events .
   _Acceptance:_
   ```gherkin
-  Scenario: <Create group profile>
+  Scenario: <Create and modify group profile>
     Given <I do not have a profile>
     When  <I provide details and submit the form>
     Then  <my profile should be created>
-    And <my profile should be visible to customers>
+    And <I can edit my acount details as needed>
   ```
 
-- **US-8 — Publish events**  
-  _Story:_ As a group, I want to publish events so that I can advertise my group and its events.
+- **US-8 — Create and manage services**  
+  _Story:_ As a group, I want to publish events so that individuals can rsvp.
   _Acceptance:_
   ```gherkin
-  Scenario: <Publish events>
+  Scenario: <Create and manage services>
     Given <I am logged in as my group>
     When  <I add my event details>
     Then  <the event should be saved and visible to individuals>
+    And <I can edit the event details as needed or cancel the event.>
   ```
 
-  **US-9 — Publish and reply to comments**  
-  _Story:_ As a group, I want to publish and reply to comments so that customer questions can be answered. 
+  **US-9 — Reply to comments**  
+  _Story:_ As a group, I want to view and reply to comments so that customer questions can be answered. 
   _Acceptance:_
   ```gherkin
-  Scenario: <Publish and reply to comments>
+  Scenario: <Reply to comments>
     Given <I am logged in as group>
-    When  <I recieve a comment or want to add additional information to an event post>
-    Then  <I should be able to submit a response or standalone comment under the event>
+    When  <I recieve a comment or question>
+    Then  <I should be able to submit a response beneath the initial comment>
   ```
 
-  **US-10 — View events calendar**  
-  _Story:_ As a group, I want to view my events calendar so that I can see all future events hosted by my group
+  **US-10 — View events calendarmand details**  
+  _Story:_ As a group, I want to view my events calendar and details so that I can see all events hosted by my group
   _Acceptance:_
   ```gherkin
   Scenario: <View events calendar>
     Given <I am logged in as group>
     When  <I view my profile>
-    Then  <I should be able to view a calendar holding all upcoming events>
+    Then  <I should be able to view a calendar holding all  events>
+    And <I can click on each event to view its details>
   ```
 
 ## 3. Non‑Functional Requirements (make them measurable)
