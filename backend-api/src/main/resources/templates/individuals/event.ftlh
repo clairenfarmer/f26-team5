@@ -70,7 +70,8 @@
                 <div style="display: flex; gap: 1rem; margin-top: 1rem;">
                     <#if isRsvpd>
                         <form action="/individuals/event/${event.id?c}/cancel-rsvp" method="post">
-                            <button type="submit" class="btn btn-outline" style="color: var(--danger-color); border-color: var(--danger-color);">
+                            <button type="submit" class="btn btn-outline" onclick="alert('RSVP cancelled')"
+                                style="color: var(--danger-color); border-color: var(--danger-color);">
                                 Cancel RSVP</button>
                         </form>
                     <#else>

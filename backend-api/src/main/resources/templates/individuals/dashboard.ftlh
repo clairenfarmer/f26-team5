@@ -66,7 +66,7 @@
                                 <button class="btn btn-primary" >View Details</button>
                             </form>
                             <form action="/individuals/event/${rsvp.eventId}/cancel-rsvp" method="post">
-                                <button class="btn btn-outline-danger">Cancel RSVP</button>
+                                <button class="btn btn-outline-danger" onclick="alert('RSVP cancelled')" >Cancel RSVP</button>
                             </form>
                         </div>
                     </div>
