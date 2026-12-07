@@ -18,7 +18,7 @@
         <button type="button" class="btn btn-dark btn-lg" onclick="window.location.href='/register/group'">I want to register my group!</button>
     </div>
 
-    <h3 class="text-center mt-5 display-5">Featured Groups</h3>
+    <h3 class="text-center mt-5 display-5">Sample Groups</h3>
 
     <section class="section">
         <div class="container">
@@ -27,7 +27,7 @@
                 <!-- Group Card 1 -->
                 <div class="group-card">
                     <div class="group-image">
-                        <img class="card-img-top" src="customer-prototype-pages/assetsUser/crochet.jpeg"
+                        <img class="card-img-top" src="/images/crochet.jpeg"
                             height="220px" />
                     </div>
                     <div class="group-info">
@@ -40,7 +40,7 @@
                 <!-- Group Card 2 -->
                 <div class="group-card">
                     <div class="group-image">
-                        <img class="card-img-top" src="customer-prototype-pages/assetsUser/games.jpg" height="220px" />
+                        <img class="card-img-top" src="/images/games.jpg" height="220px" />
                     </div>
                     <div class="group-info">
                         <h3 class="group-name">Table Top Gaming</h3>
@@ -53,7 +53,7 @@
                 <!-- Group Card 3 -->
                 <div class="group-card">
                     <div class="group-image">
-                        <img class="card-img-top" src="customer-prototype-pages/assetsUser/crossStitch.webp"
+                        <img class="card-img-top" src="/images/crossStitch.webp"
                             height="220px" />
                     </div>
                     <div class="group-info">
@@ -66,7 +66,7 @@
                 <!-- Group Card 4 -->
                 <div class="group-card">
                     <div class="group-image">
-                        <img class="card-img-top" src="customer-prototype-pages/assetsUser/climb.jpg" height="220px" />
+                        <img class="card-img-top" src="/images/climb.jpg" height="220px" />
                     </div>
                     <div class="group-info">
                         <h3 class="group-name">Competitive Climbing Club</h3>
@@ -79,14 +79,13 @@
     <h3 class="text-center mt-5 display-5">What We Do</h3>
 
 
-    <div class="container">
+    <div class="container pb-5">
         <div class="row justify-content-center">
             <div class="col-md-8">
 
             </div>
         </div>
 
-        <!-- Comments and Questions -->
         <div class="card mt-4">
             <div class="card-header">
                 <h2 style="font-size: 1.3rem; font-weight: 700;">About Hobby Circles</h2>
