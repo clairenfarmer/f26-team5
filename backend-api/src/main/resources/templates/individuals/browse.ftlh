@@ -51,12 +51,10 @@
               <h3 class="group-name">${group.name}</h3>
               <p class="trainer-interest">${group.interest}</p>
               <div class="group-bio">${group.bio}</div>
-              <!-- CHANGE REF FOR BUTTONS -->
-              <button class="btn btn-outline"><a style="text-decoration: none; color: gray;"
-                  href="groupPage.html">View Group</a>
-              </button>
-              <button class="btn btn-outline" onclick="alert('Group Joined!')" style="width: 100%;">Join
+              <form action="/individuals/groups/${group.id}" method="get"> 
+              <button class="btn btn-outline" style="width: 100%;" href="/individuals/groups/${group.id}">View
                 Group</button>
+              </form>
             </div>
           </div>
           <#else>

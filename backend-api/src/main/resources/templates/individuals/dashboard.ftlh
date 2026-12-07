@@ -62,10 +62,12 @@
                             <div class="detail-item"><span class="detail-label">Location:</span> ${rsvp.eventLocation()} </div>
                         </div>
                         <div style="display: flex; gap: 1rem; margin-top: 1rem;">
-                            <button class="btn btn-primary" onclick="window.location.href='events.html'">View
-                                Details</button>
-                            <button class="btn btn-outline" onclick="alert('Event cancelled')"
-                                style="color: var(--danger-color); border-color: var(--danger-color);">Cancel</button>
+                            <form action="/individuals/event/${rsvp.eventId}" method="get">
+                                <button class="btn btn-primary" >View Details</button>
+                            </form>
+                            <form action="/individuals/event/${rsvp.eventId}/cancel-rsvp" method="post">
+                                <button class="btn btn-outline-danger">Cancel RSVP</button>
+                            </form>
                         </div>
                     </div>
                     <#else>
