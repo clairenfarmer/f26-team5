@@ -20,8 +20,7 @@
                 <a class="nav-link" href="/groups/group-profile">View Profile</a>
                 <#else>
                 <#-- Just placeholder for now   -->
-                <a class="nav-link" href="/features">Features</a>
-                <a class="nav-link" href="/how-it-works">How it Works</a>
+                <a class="nav-link" href="/">Home</a>
                 <a class="nav-link" href="/login">Login</a>
                 <a class="nav-link" href="/register">Register</a>
                 </#if>
