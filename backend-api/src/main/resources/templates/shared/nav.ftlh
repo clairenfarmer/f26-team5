@@ -11,7 +11,7 @@
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
             <div class="navbar-nav">
                 <#if userRole?? && userRole=="individual">
-                <a class="nav-link" href="/individuals/browse-groups">Browse Groups</a>
+                <a class="nav-link" href="/individuals/browse">Browse Groups</a>
                 <a class="nav-link" href="/individuals/calendar">View Calendar</a>
                 <a class="nav-link" href="/individuals/dashboard">Dashboard</a>
                 <#elseif userRole?? && userRole=="group">
@@ -20,8 +20,7 @@
                 <a class="nav-link" href="/groups/group-profile">View Profile</a>
                 <#else>
                 <#-- Just placeholder for now   -->
-                <a class="nav-link" href="/features">Features</a>
-                <a class="nav-link" href="/how-it-works">How it Works</a>
+                <a class="nav-link" href="/">Home</a>
                 <a class="nav-link" href="/login">Login</a>
                 <a class="nav-link" href="/register">Register</a>
                 </#if>
@@ -38,8 +37,13 @@
                         <ul class="dropdown-menu dropdown-menu-end"
                             aria-labelledby="userDropdown">
                             
+                            <#if userRole=="individual">
                             <li><a class="dropdown-item" href="/individuals/edit">Edit Account</a></li>
-                                
+                            <#else>
+                            <li><a class="dropdown-item" href="/hobbygroups/edit">Edit Account</a></li>
+                            </#if>
+
+
                             <li>
                                 <hr class="dropdown-divider">
                             </li>

@@ -11,7 +11,7 @@
                     <div class="alert alert-danger" role="alert">${error}</div>
                 </#if>
 
-                <form action="/register/group" method="post">
+                <form action="/register/group" method="post" enctype="multipart/form-data">
                     <h4 class="mb-2">Group Information</h4>
                     <div class="mb-3">
                         <label for="name" class="form-label">Group Name *</label>
@@ -31,6 +31,11 @@
 
                     <h4 class="mb-2">Details</h4>
                     <div class="mb-3">
+                        <label for="bio" class="form-label">Group Bio *</label>
+                        <input type="text" class="form-control" id="bio" name="bio" maxlength="2000"
+                            placeholder="Give a brief description of your group" value="${(form.bio)!''}" required>
+                    </div>
+                    <div class="mb-3">
                         <label for="interest" class="form-label">Group Interest *</label>
                         <select class="form-select" id="interest" name="interest" required>
                             <option value="" disabled <#if !(form.interest)??>selected</#if>>Choose an interest</option>
@@ -39,7 +44,10 @@
                             </#list>
                         </select>
                     </div>
-
+                    <div class="mb-3">
+                        <label for="profilePicture">Profile Picture (optional)</label><input id="profilePicture"
+                        name="profilePicture" type="file" accept="image/jpeg,image/png,image/gif,image/webp">
+                    </div>
                     <button type="submit" class="btn btn-warning">Submit</button>
                 </form>
             </div>
