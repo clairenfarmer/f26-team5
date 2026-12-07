@@ -37,8 +37,13 @@
                         <ul class="dropdown-menu dropdown-menu-end"
                             aria-labelledby="userDropdown">
                             
+                            <#if userRole=="individual">
                             <li><a class="dropdown-item" href="/individuals/edit">Edit Account</a></li>
-                                
+                            <#else>
+                            <li><a class="dropdown-item" href="/hobbygroups/edit">Edit Account</a></li>
+                            </#if>
+
+
                             <li>
                                 <hr class="dropdown-divider">
                             </li>
