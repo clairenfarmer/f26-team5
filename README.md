@@ -17,11 +17,11 @@ Hobby Circles is an event promotion platform designed to connect individuals to 
     4. **Write comments for events** - Leave questions and feedback on event details 
     5. **View profile statistics** - View past events and their interest categories 
 
-2. Provider (Organizer):
-     1. **Create and modify provider profile** - Register as an organizer and showcase categories of interest.
-     2. **Create services** - Publish event posts.
-     3. **Reply to comments** - Answer customer questions and respond to feedback.
-     4. **View profile statistics** - View past and upcoming events, event attendance, and group counts.
+2. Provider (Group):
+     1. **Create and modify group profile** - Register as an group, add and edit account details including description and interest category. View acount details in a dashboard.
+     2. **Create and manage services** - Publish event posts, edit details, and cancel events.
+     3. **Reply to comments** - View and answer customer questions and respond to feedback.
+     4. **View events calendar and details** - View past and upcoming events in a calendar, and details for each event.
 
 
 
