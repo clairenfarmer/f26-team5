@@ -305,7 +305,7 @@ public class GroupUiController {
         HobbyGroupResponse updated;
         try {
             updated = hobbyGroupService.updateProfile(groupId, new HobbyGroupUpdateRequest(
-                    form.name().trim(), form.email().trim(), form.interest()));
+                    form.name().trim(), form.email().trim(), form.interest(), form.bio() == null ? null : form.bio().trim()));
         } catch (ConflictException e) {
             // e.g. the new email is already used by another group
             model.addAttribute("interests", Interest.values());
