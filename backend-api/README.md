@@ -19,6 +19,8 @@ codes: `400 Bad Request` for invalid input, `404 Not Found` for missing
 resources, and `409 Conflict` for duplicate records or invalid state
 transitions.
 
+MVC use cases and implementations are detailed below the API details. Controllers call the same services as the JSON API, so rules are consistent between the live pages and JSON API.
+
 ## Profile and discovery
 
 | Method | Path                            | Purpose                                                    | Response code | Error codes | User story                                                              |
@@ -169,3 +171,125 @@ Content-Type: application/json
     "message":"Is this group open to beginners?"
 }
 ```
+# Use Cases → MVC Implementation
+
+The web interface follows the Model–View–Controller pattern:
+
+| Layer | Where it lives | Role |
+| --- | --- | --- |
+| **Model** | `entity/`, `dto/`, `service/`, `repository/` | JPA entities hold the data. Services apply the business rules and use repositories to read and write the database. DTO records carry data between controllers and services. |
+| **View** | `src/main/resources/templates/` | FreeMarker (`.ftlh`) templates render the HTML. `shared/head.ftlh` and `shared/nav.ftlh` are included on every page. |
+| **Controller** | `mvc/` | `AppController` (public pages, login, registration), `IndividualUiController` (`/individuals/...`), and `GroupUiController` (`/hobbygroups/...`) handle requests, call services, and choose a view. |
+
+**Request flow:** a browser request reaches a controller method. The controller checks the login with `UiSession.requireId(session, role)`, calls one or more services, and adds the results to the `Model`. It then returns a template name, or a `redirect:` after a form `POST`. Errors thrown by services (`BadRequestException`, `ConflictException`) are turned into on-page messages by `WebExceptionHandler`. A `NotFoundException` shows `templates/error/404.ftlh`.
+
+The REST controllers in `controller/` (documented above) call the **same services**, so the web pages and the JSON API share the same rules.
+
+---
+
+## Customer (Individual) Use Cases
+
+### [US-1 – Register an account](../docs/SRS-HobbyCircles.md#L44)
+| Route | Controller method | Service call(s) | View |
+| --- | --- | --- | --- |
+| `GET /register` | `AppController.register` | — | `public/register` |
+| `GET /register/individual` | `AppController.registerIndividual` | — | `public/individual-register` |
+| `POST /register/individual` | `AppController.createIndividual` | `individualService.register` | redirect → `/individuals/dashboard` |
+
+**Model:** `Individual`, `Interest`, `IndividualRegistrationRequest`, `IndividualResponse`
+
+### [US-2 – Edit an account](../docs/SRS-HobbyCircles.md#L55)
+| Route | Controller method | Service call(s) | View |
+| --- | --- | --- | --- |
+| `GET /individuals/edit` | `IndividualUiController.editDetails` | `individualService.getProfile` | `individuals/edit` |
+| `POST /individuals/edit` | `IndividualUiController.updateDetails` | `individualService.updateProfile` | redirect → `/individuals/dashboard` |
+
+**Model:** `Individual`, `IndividualUpdateRequest`, `IndividualResponse`
+
+### [US-3 – Browse all groups or by interest](../docs/SRS-HobbyCircles.md#L65)
+| Route | Controller method | Service call(s) | View |
+| --- | --- | --- | --- |
+| `GET /individuals/browse?interest=` | `IndividualUiController.browse` | `hobbyGroupService.browse(interest)` | `individuals/browse` |
+| `GET /individuals/groups/{groupId}` | `IndividualUiController.groupProfile` | `hobbyGroupService.getProfile`, `eventService.browse`, `commentService.listForHobbyGroup` | `individuals/group-profile` |
+| `GET /group/{id}/picture` | `AppController` (picture endpoint) | `hobbyGroupService.writeProfilePicture` | image stream |
+
+**Model:** `HobbyGroup`, `Interest`, `HobbyGroupResponse`, `EventResponse`
+
+### [US-4 – RSVP to events](../docs/SRS-HobbyCircles.md#L75)
+| Route | Controller method | Service call(s) | View |
+| --- | --- | --- | --- |
+| `GET /individuals/event/{eventId}` | `IndividualUiController.viewEvent` | `eventService.getEvent`, `rsvpService.isRsvpd` | `individuals/event` |
+| `POST /individuals/event/{eventId}/rsvp` | `IndividualUiController.rsvp` | `rsvpService.create` | redirect → event page |
+| `POST /individuals/event/{eventId}/cancel-rsvp` | `IndividualUiController.cancelRsvp` | `rsvpService.cancelRsvp` | redirect → event page |
+
+**Model:** `RSVP`, `Event`, `RsvpEventRequest`, `RsvpResponse`, `EventResponse`
+
+### [US-5 – Leave comments under group pages](../docs/SRS-HobbyCircles.md#L85)
+| Route | Controller method | Service call(s) | View |
+| --- | --- | --- | --- |
+| `POST /individuals/groups/{groupId}/comment` | `IndividualUiController.comment` | `commentService.create` | redirect → `/individuals/groups/{groupId}` |
+| `GET /individuals/groups/{groupId}` | `IndividualUiController.groupProfile` | `commentService.listForHobbyGroup` | `individuals/group-profile` (shows the comments) |
+
+**Model:** `Comment`, `CommentRequest`, `CommentResponse`
+
+### [US-6 – View calendar of events](../docs/SRS-HobbyCircles.md#L95)
+| Route | Controller method | Service call(s) | View |
+| --- | --- | --- | --- |
+| `GET /individuals/calendar?month=yyyy-MM` | `IndividualUiController.calendar` | `rsvpService.listForIndividual` | `individuals/calendar` |
+| `GET /individuals/dashboard` | `IndividualUiController.dashboard` | `individualService.getProfile`, `rsvpService.listForIndividual`, `commentService.listForIndividual` | `individuals/dashboard` |
+
+**Model:** `RSVP`, `Event`, `RsvpResponse`. The controller builds the month grid as `CalendarDay` / `CalendarEvent` view records. Only the logged-in individual's RSVPs are loaded, so the calendar is private.
+
+---
+
+## Provider (Group) Use Cases
+
+### [US-7 – Create and modify group profile](../docs/SRS-HobbyCircles.md#L107)
+| Route | Controller method | Service call(s) | View |
+| --- | --- | --- | --- |
+| `GET /register/group` | `AppController.showGroupRegistrationForm` | — | `public/group-register` |
+| `POST /register/group` | `AppController.registerGroup` | `hobbyGroupService.register`, `hobbyGroupService.updateProfilePicture` | redirect → `/hobbygroups/dashboard` (form re-shown with errors on failure) |
+| `GET /hobbygroups/edit` | `GroupUiController.showAccountForm` | `hobbyGroupService.getProfile` | `group/edit` |
+| `POST /hobbygroups/edit` | `GroupUiController.updateAccount` | `hobbyGroupService.updateProfile` | redirect → `/hobbygroups/dashboard` (form re-shown with errors on failure) |
+| `GET /hobbygroups/dashboard` | `GroupUiController.dashboard` | `hobbyGroupService.getProfile`, `eventService.browse`, `commentService.listForHobbyGroup` | `group/dashboard` |
+
+**Model:** `HobbyGroup`, `Interest`, `HobbyGroupRegistrationRequest`, `HobbyGroupUpdateRequest`, `HobbyGroupResponse`
+
+### [US-8 – Create and manage services (events)](../docs/SRS-HobbyCircles.md#L118)
+| Route | Controller method | Service call(s) | View |
+| --- | --- | --- | --- |
+| `GET /hobbygroups/event-form` | `GroupUiController.showEventForm` | — | `group/event-form` |
+| `POST /hobbygroups/events` | `GroupUiController.createEvent` | `hobbyGroupService.getProfile`, `eventService.create` | redirect → `/hobbygroups/dashboard` |
+| `GET /hobbygroups/events/{eventId}/edit` | `GroupUiController.showEditForm` | `eventService.getEvent` | `group/event-form` (prefilled) |
+| `POST /hobbygroups/events/{eventId}/edit` | `GroupUiController.updateEvent` | `eventService.updateEvent` | redirect → `/hobbygroups/events/{eventId}` |
+| `POST /hobbygroups/events/{eventId}/cancel` | `GroupUiController.cancelEvent` | `eventService.delete` | redirect → `/hobbygroups/dashboard` with confirmation pop-up |
+
+**Model:** `Event`, `EventRequest`, `EventUpdateRequest`, `EventResponse`
+
+### [US-9 – Reply to comments](../docs/SRS-HobbyCircles.md#L129)
+| Route | Controller method | Service call(s) | View |
+| --- | --- | --- | --- |
+| `GET /hobbygroups/dashboard` | `GroupUiController.dashboard` | `commentService.listForHobbyGroup` | `group/dashboard` (Questions and Comments section) |
+| `POST /hobbygroups/comments/{commentId}/reply` | `GroupUiController.replyToComment` | `commentService.reply` | redirect → `/hobbygroups/dashboard` |
+
+**Model:** `Comment`, `CommentReplyRequest`, `CommentResponse`
+
+### [US-10 – View events calendar and details](../docs/SRS-HobbyCircles.md#L139)
+| Route | Controller method | Service call(s) | View |
+| --- | --- | --- | --- |
+| `GET /hobbygroups/calendar?month=yyyy-MM` | `GroupUiController.calendar` | `eventService.browse` | `group/calendar` |
+| `GET /hobbygroups/events/{eventId}` | `GroupUiController.viewEvent` | `eventService.getEvent`, `rsvpService.getRsvps` | `group/event` |
+
+**Model:** `Event`, `RSVP`, `EventResponse`, `RsvpResponse`. The calendar is built from `CalendarDay` / `CalendarEvent` view records, and each event links to its details page.
+
+---
+
+## Supporting Flows (all users)
+
+| Route | Controller method | Service call(s) | View |
+| --- | --- | --- | --- |
+| `GET /` | `AppController.home` | `hobbyGroupService.browse` | `public/index` |
+| `GET /login` | `AppController.login` | — | `public/login` |
+| `POST /login` | `AppController.authenticate` | `hobbyGroupService.authenticate` / `individualService.authenticate` | redirect → role dashboard (stores `userId`, `userRole`, `userName` in the session) |
+| `POST /logout` | `AppController.logout` | — (invalidates session) | redirect → `/` |
+| any unknown URL / `NotFoundException` | Spring Boot error handling | — | `error/404` |
