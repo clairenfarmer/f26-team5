@@ -40,7 +40,7 @@
 ## 2. Functional Requirements (User Stories)
 Write each story as: **As a `<role>`, I want `<capability>`, so that `<benefit>`.** Each story includes at least one **Given/When/Then** scenario.
 
-### 2.1 Customer Stories
+### 2.1 Customer (Individual) Stories
 - **US‑1 — Register an account**  
   _Story:_ As a customer, I want to create a profile so that I can browse hobby groups
   _Acceptance:_
@@ -136,7 +136,7 @@ Write each story as: **As a `<role>`, I want `<capability>`, so that `<benefit>`
     Then  <I should be able to submit a response beneath the initial comment>
   ```
 
-  **US-10 — View events calendarmand details**  
+  **US-10 — View events calendar and details**  
   _Story:_ As a group, I want to view my events calendar and details so that I can see all events hosted by my group
   _Acceptance:_
   ```gherkin

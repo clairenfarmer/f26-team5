@@ -1,57 +1,55 @@
-**Project Name:** FitMatch \
+**Project Name:** HobbyCircles \
 **Version:** 1.0 \
-**Date:** 2026-11-15 \
-**Purpose:** Requirements test plan for the FitMatch application
+**Date:** 2026-12-08 \
+**Purpose:** Requirements test plan for the HobbyCircles application
 
 ## Actors
 
-- Provider P: Trainer, Coach, or Fitness Professional
-- Customer C: User seeking fitness services
-- Service S: Training Service offered by a Provider
+- Group G: Hobby Group/Organization
+- Individual I: Individual seeking community based on their hobbies and interests
+- Event E: Event hosted by Hobby Group
 
 ## Use Cases
 
-#### 1. Provider US-5 - Create and update trainer profile, US-6 - Define services and pricing.
+#### 1. Group US-7 - Create and modify group profile, US-8 - Create and manage events.
 
-1. Provider P1 logs in and creates a profile with credentials.
-2. P1 updates their profile to add specialties and availability.
-3. P1 creates a new service S1 with searchable criteria (title, category, description).
-4. P1 logs out.
+1. Group G1 logs in and creates a profile with description and main interest.
+2. G1 updates their profile to change description and profile picture.
+3. G1 creates a new event E1 with title, date, and description.
+4. G1 logs out.
 
-#### 2. Customer: US‑1 — Register & manage profile
+#### 2. Individual: US‑1 — Register an account, US-2 - Edit an account.
 
-1. Customer C1 logs in for the first time and creates a profile.
-2. C1 edits their profile to add preferences.
-3. C1 exits.
+1. Individual I1 logs in for the first time and creates a profile, adding their interests.
+2. I1 edits their profile to add new interests or remove old ones.
+3. I1 exits.
 
-#### 3. Customer: US‑3 — Book a training session, US‑4 — Write a review after a session
+#### 3. Individual: US‑3 — Browse all groups or by interest, US‑5 — Leave comments/questions under group pages.
 
-1. Customer C2 logs in for the first time and creates a profile.
-2. C2 edits their profile to add preferences.
-3. Customer C2 selects a recommended provider and books a session for service S1 with provider P1 at a specific time.
-4. Customer C2 completes a training session with the provider.
-5. C2 writes a review R1 for the session and submits it.
-6. The review R1 is saved and visible to other customers.
+1. Individual I1 logs in and navigates to the search page.
+2. I1 selects interest or all interests in search criteria.
+3. I1 views the list of groups matching the criteria.
+4. I1 selects a group G1 to view their profile, event E1, and comment/question Q1.
+5. I1 creates a comment/question Q2 on the hobby group page.
 
-#### 4. Customer: US‑2 — Browse trainers by goal category
+#### 4. Individual: US‑4 — RSVP to an event, US‑6 — View calendar of events.
 
-1. Customer C1 logs in and navigates to the search page.
-2. C1 enters search criteria (e.g., training type).
-3. C1 views the list of providers matching the criteria.
-4. C1 selects a provider P1 to view their profile, service S1, and review R1.
-5. C1 books a session with provider P1 for service S1 at a specific time.
+1. Individual I2 logs in for the first time and creates a profile.
+2. Individual I2 selects a hobby group from the browse page and RSVPs to event E1 hosted by group G1.
+3. Individual I2 views their calendar of events, and E1 is listed on the calendar.
+4. Individual I2 selects the event from their calendar to view details of the event, and cancel their RSVP.
 
-#### 5. Provider: US-7 - Respond to reviews
+#### 5. Group: US-9 - Respond to comments/questions.
 
-1. Provider P1 logs in and navigates to the reviews section.
-2. P1 selects review R1 and responds to it.
+1. Group G1 logs in and navigates to the comments/questions section.
+2. G1 selects review R1 and responds to it.
 
-#### 6. Provider: US-8 - View customer statistics
+#### 6. Group: US-10 - View events calendar and details.
 
-1. Provider P1 logs in and navigates to the statistics dashboard.
-2. P1 views aggregated data on customer engagement, session attendance, and feedback.
-3. P1 uses the insights to adjust their services and offerings.
-4. P1 logs out.
+1. Group G1 logs in and navigates to the calendar page.
+2. G1 views a calendar that includes all their created events.
+3. G1 selects an event to view details, including RSVPd attendees.
+4. G1 logs out.
 
 ## CROSS-CUTTING TEST SCENARIOS (Non-Functional Requirements)
 
