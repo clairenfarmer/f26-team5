@@ -14,7 +14,7 @@
 #### 1. Group US-7 - Create and modify group profile, US-8 - Create and manage events.
 
 1. Group G1 logs in and creates a profile with description and main interest.
-2. G1 updates their profile to change description and profile picture.
+2. G1 updates their profile to change description.
 3. G1 creates a new event E1 with title, date, and description.
 4. G1 logs out.
 
