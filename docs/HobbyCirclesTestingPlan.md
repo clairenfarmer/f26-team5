@@ -93,7 +93,7 @@
   2. Tries to navigate to I1s calendar via URL (individuals/1/calendar, individuals/calendar/1)
 - **Expected Outcome:**
   - Access is denied.
-  - Group is redirected to an error page.
+  - I2 is redirected to an error page.
   - No sensitive customer data is exposed to I2.
 
 ### Usability Requirements
