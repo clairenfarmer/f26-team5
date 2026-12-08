@@ -85,6 +85,7 @@ public class HobbyGroupService {
         hobbyGroup.setName(request.name());
         hobbyGroup.setEmail(request.email());
         hobbyGroup.setInterest(request.interest());
+        hobbyGroup.setBio(request.bio());
         return HobbyGroupResponse.from(hobbyGroup);
     }
 
