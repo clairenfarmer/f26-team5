@@ -63,7 +63,7 @@
   2. Repeat 10 times
 - **Expected Outcome:** 95% of requests ≤ 2 seconds
 
-**Scenario P2:** Trainer profile details load < 1.5 seconds
+**Scenario P2:** Group profile details load < 1.5 seconds
 
 - **Setup:** Server under typical load
 - **Steps:**
