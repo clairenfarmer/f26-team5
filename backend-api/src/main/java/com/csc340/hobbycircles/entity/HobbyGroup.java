@@ -1,5 +1,6 @@
 package com.csc340.hobbycircles.entity;
 
+import java.sql.Blob;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,6 +15,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
@@ -49,6 +51,17 @@ public class HobbyGroup {
     @NotNull
     @Enumerated(EnumType.STRING)
     private Interest interest;
+
+    @Size(max = 2000)
+    @Column(length = 2000)
+    private String bio;
+
+    @Lob
+    @JsonIgnore
+    private Blob profilePicture;
+
+    @JsonIgnore
+    private String profilePictureContentType;
 
     // relationships
     @OneToMany (mappedBy = "hobbygroup", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -130,5 +143,29 @@ public class HobbyGroup {
     public void addComment(Comment comment) {
         this.comments.add(comment);
         comment.setHobbyGroup(this);
+    }
+
+    public String getBio(){
+        return bio;
+    }
+
+    public void setBio(String bio){
+        this.bio = bio;
+    }
+
+    public Blob getProfilePicture() {
+        return profilePicture;
+    }
+
+    public void setProfilePicture(Blob profilePicture) {
+        this.profilePicture = profilePicture;
+    }
+
+    public String getProfilePictureContentType() {
+        return profilePictureContentType;
+    }
+
+    public void setProfilePictureContentType(String profilePictureContentType) {
+        this.profilePictureContentType = profilePictureContentType;
     }
 }

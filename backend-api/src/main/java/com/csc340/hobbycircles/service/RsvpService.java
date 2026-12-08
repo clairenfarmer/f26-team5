@@ -77,12 +77,26 @@ public class RsvpService {
                 .stream().map(RsvpResponse::from).toList();
     }
 
+    public boolean isRsvpd(Long individualId, Long eventId) {
+        return rsvpRepository.existsByIndividualIdAndEventId(individualId, eventId);
+    }
+
+    @Transactional
+    public void cancelRsvp(Long individualId, Long eventId) {
+        rsvpRepository.deleteByIndividualIdAndEventId(individualId, eventId);
+    }
+
     private RsvpResponse toResponse(RSVP rsvp) {
+        Event event = rsvp.getEvent();
         return new RsvpResponse(
                 rsvp.getId(),
-                rsvp.getEvent().getId(),
-                rsvp.getIndividual().getId(),
-                rsvp.getIndividual().getName()
+            event.getId(),
+            rsvp.getIndividual().getId(),
+            rsvp.getIndividual().getName(),
+            event.getName(), 
+            event.getLocation(),
+            event.getTime().toString(),
+            event.getStatus()
         );
     }
 }
