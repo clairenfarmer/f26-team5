@@ -3,14 +3,23 @@
 <#include "/shared/nav.ftlh">
 
 <!-- Main header -->
-<section class="section">
-    <div class="container">
-        <div class="dashboard-header">
-            <div class="dashboard-title">Welcome, ${group.name}!</div>
-            <div class="dashboard-subtitle">Manage your events and view your group's details</div>
-        </div>
-    </div>
-</section>
+<section class="section" style="background: var(--dark-gray); color: white;">
+                <div class="container">
+                    <div class="grid grid-2" style="align-items: center;">
+                        <div> <img class="card-img-top" src="/group/${group.id}/picture"
+                                style="width: 306px; height: 204px;" /> </div>
+                        <div>
+                            <h1 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; color: white;"
+                                id="group-name">Welcome, ${group.name}!
+                            </h1>
+                            
+                            <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 1rem; color: white;"
+                                id="group-bio">
+                                Manage your events and view your group's details.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
 <!-- Events -->
 <section class="section">

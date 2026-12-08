@@ -18,7 +18,6 @@
                 <a class="nav-link" href="/hobbygroups/event-form">Create an Event</a>
                 <a class="nav-link" href="/hobbygroups/calendar">View Calendar</a>
                 <a class="nav-link" href="/hobbygroups/dashboard">View Dashboard</a>
-                <a class="nav-link" href="/hobbygroups/edit">Edit Account</a>
                 <#else>
                 <#-- Just placeholder for now   -->
                 <a class="nav-link" href="/">Home</a>

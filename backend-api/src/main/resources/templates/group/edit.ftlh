@@ -27,6 +27,11 @@
 
                     <h4 class="mb-2">Details</h4>
                     <div class="mb-3">
+                        <label for="bio" class="form-label">Group Bio *</label>
+                        <input type="text" class="form-control" id="bio" name="bio" maxlength="2000"
+                            placeholder="Give a brief description of your group" value="${(form.bio)!''}" required>
+                    </div>
+                    <div class="mb-3">
                         <label for="interest" class="form-label">Group Interest *</label>
                         <select class="form-select" id="interest" name="interest" required>
                             <option value="" disabled <#if !(form.interest)??>selected</#if>>Choose an interest</option>
