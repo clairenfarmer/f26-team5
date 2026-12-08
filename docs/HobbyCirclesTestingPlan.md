@@ -61,7 +61,7 @@
 
 - **Setup:** Server under typical load
 - **Steps:**
-  1. Measure response time for "Browse" page load with 5 active providers, 10+ services
+  1. Measure response time for "Browse" page load with 5 active groups, 10+ events
   2. Repeat 10 times
 - **Expected Outcome:** 95% of requests ≤ 2 seconds
 
@@ -69,46 +69,44 @@
 
 - **Setup:** Server under typical load
 - **Steps:**
-  1. Measure response time for loading a trainer profile with 5 services and 10 reviews
+  1. Measure response time for loading a group page (as an individual) with 5 events and 10 comments (5 comments, 5 replies.)
   2. Repeat 10 times
 - **Expected Outcome:** 95% of requests ≤ 1.5 seconds
 
 ### Security & Privacy Requirements
 
-**Scenario S1:** Role based access control for trainer and customer data
+**Scenario S1:** Role based access control for individual and group data
 
-- **Setup:** Customer tries to access trainer-only data and vice versa
+- **Setup:** Individual tries to access group-only data and vice versa
 - **Steps:**
-  1. Customer logs in.
-  2. Attempts to navigate to "/trainer/dashboard" and access trainer-only data.
-  3. Observe the response.
+  1. Individual logs in.
+  2. Attempts to navigate to "/hobbygroups/dashboard" and access group-only data.
+  3. Observe the response
 - **Expected Outcome:**
   - Access is denied.
-  - Customer is redirected to an error page or login page.
-  - No sensitive trainer data is exposed to the customer.
+  - Individual is redirected to a login page.
+  - No sensitive trainer data is exposed to the individual.
 
-**Scenario S2:** Farmer cannot edit customer's review
+**Scenario S2:** Individual cannot view another individuals calendar.
 
-- **Setup:** Trainer logs in, customer has written a critical review for a session.
+- **Setup:** Individual I1 logs in, RSVPs to an event
 - **Steps:**
-  1. Trainer logs in.
-  2. Views the customer's review.
-  3. Attempts to edit or delete the customer's review (via URL or API).
+  1. Individual I2 logs in.
+  2. Tries to navigate to I1s calendar via URL (individuals/1/calendar, individuals/calendar/1)
 - **Expected Outcome:**
   - Access is denied.
-  - Trainer is redirected to an error page or login page.
-  - No sensitive customer data is exposed to the trainer.
+  - Group is redirected to an error page.
+  - No sensitive customer data is exposed to I2.
 
 ### Usability Requirements
 
-**Scenario U1:** New customer completes registration and books a session within 5 minutes
+**Scenario U1:** New customer completes registration and RSVPs to an event in 5 minutes
 
 - **Setup:** New customer participates in hallway testing with a facilitator observing the process.
 - **Steps:**
   1. New customer logs in for the first time and creates a profile.
-  2. Customer edits their profile to add preferences.
-  3. Customer browses available services and selects one.
-  4. Customer books a session with a provider.
+  2. Customer browses groups, selects one of interest and views their events.
+  4. Customer RSVPs to a specific event.
   5. Record the time taken from login to booking confirmation.
 - **Expected Outcome:**
   - Time to complete registration and book a session is ≤ 5 minutes.
