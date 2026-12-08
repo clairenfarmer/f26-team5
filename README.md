@@ -12,10 +12,10 @@ Hobby Circles is an event promotion platform designed to connect individuals to 
 ## App Functions
 1. Customer
     1. **Create/modify customer profile** - Register as an individial and choose interests
-    2. **View available services** - Browse events by interest
-    3. **Subscribe to available services** - RSVP to events created by organizations and join orginization roster 
-    4. **Write comments for events** - Leave questions and feedback on event details 
-    5. **View profile statistics** - View past events and their interest categories 
+    2. **View available services** - Browse organizations by interest
+    3. **RSVP to available events** - RSVP to events created by organizations 
+    4. **Write comments under group profiles** - Leave questions and feedback on organization profiles
+    5. **View RSVPs calendar and details** - View past and upcoming RSVPS in a calendar, and details for each RSVP
 
 2. Provider (Group):
      1. **Create and modify group profile** - Register as an group, add and edit account details including description and interest category. View acount details in a dashboard.
